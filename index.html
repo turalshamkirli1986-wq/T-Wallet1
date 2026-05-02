@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Test - Taleh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #f2f2f2;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            gap: 30px;
+        }
+
+        /* Kart stili */
+        .card {
+            background: white;
+            border-radius: 28px;
+            max-width: 400px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+
+        .card h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-align: center;
+            color: #000;
+        }
+
+        /* Şəkil 1 & 2 üçün ümumi elementlər */
+        .contact-name {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0 5px;
+        }
+        .debt-amount {
+            font-size: 34px;
+            font-weight: 700;
+            text-align: center;
+            color: #e53935;
+            margin: 5px 0;
+        }
+        .currency-row {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+            margin: 10px 0;
+        }
+        .incdec {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 15px 0;
+            font-size: 24px;
+            font-weight: 500;
+        }
+        .comment {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 15px 0;
+            color: #888;
+            text-align: center;
+        }
+        .payment-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .payment-btn {
+            flex: 1;
+            background: #f0f0f0;
+            text-align: center;
+            padding: 12px;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        .history-item {
+            background: #fafafa;
+            padding: 12px;
+            border-radius: 14px;
+            margin: 12px 0;
+            font-family: monospace;
+            font-size: 14px;
+            border-left: 4px solid #ccc;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .history-item .date {
+            font-size: 12px;
+            color: gray;
+        }
+        .close-btn {
+            background: #e0e0e0;
+            text-align: center;
+            padding: 14px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        /* SWIPE MƏNTİQİ ÜÇÜN (2-ci şəkil) */
+        .swipe-container {
+            position: relative;
+            overflow-x: hidden;
+            margin: 12px 0;
+        }
+        .swipe-item {
+            position: relative;
+            width: 100%;
+            transition: transform 0.2s ease-out;
+            touch-action: pan-y pinch-zoom;
+        }
+        .swipe-actions {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0;
+            z-index: 1;
+        }
+        .swipe-actions button {
+            height: 100%;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .action-delete {
+            background-color: #e53935;
+        }
+        .action-edit {
+            background-color: #ff9800;
+        }
+        .swipe-content {
+            background: #fafafa;
+            padding: 12px;
+            border-radius: 14px;
+            font-family: monospace;
+            font-size: 14px;
+            border-left: 4px solid #ccc;
+            position: relative;
+            z-index: 2;
+            background: white;
+            transition: box-shadow 0.2s;
+        }
+
+        /* 3-cü şəkil - calendar */
+        .calendar {
+            text-align: center;
+        }
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            margin: 20px 0 10px;
+            font-weight: bold;
+            gap: 5px;
+        }
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+        .day-cell {
+            padding: 10px 0;
+            text-align: center;
+            background: #f9f9f9;
+            border-radius: 30px;
+        }
+
+        hr {
+            margin: 5px 0;
+        }
+        .info-text {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Şəkil 1: Rus dili, долг, sadə ödəniş pəncərəsi -->
+    <div class="card">
+        <h2>📱 Şəkil 1 - Детали долга</h2>
+        <div class="contact-name">Taleh</div>
+        <div class="debt-amount">499.00 ₴ (долг)</div>
+        <div class="currency-row">AZN  1</div>
+        <div class="incdec">
+            <span>- Уменьшить</span>
+            <span>+ Увеличить</span>
+        </div>
+        <div class="comment">Комментарий...</div>
+        <div class="payment-buttons">
+            <div class="payment-btn">Наличные</div>
+            <div class="payment-btn">Банк</div>
+            <div class="payment-btn">Часть</div>
+            <div class="payment-btn">Полностью</div>
+        </div>
+        <div class="history-item">
+            +1.00 ₴ → -499.00 ₴ <br>
+            <span class="date">02.05.2026, 16:49:29</span><br>
+            Полностью
+        </div>
+        <div class="history-item">
+            -500.00 ₴ → -500.00 ₴ <br>
+            <span class="date">02.05.2026, 16:45:51</span><br>
+            Начальный долг
+        </div>
+        <div class="close-btn">Закрыть</div>
+    </div>
+
+    <!-- Şəkil 2: T$ Wallet, sola redaktə, sağa sil (swipe) -->
+    <div class="card">
+        <h2>📱 Şəkil 2 - T$ Wallet (swipe)</h2>
+        <div class="contact-name">Taleh</div>
+        <div class="debt-amount">499.00 ₮ (долг)</div>
+        <div class="currency-row">AZN  1</div>
+        <div class="incdec">
+            <span>- Уменьшить</span>
+            <span>+ Увеличить</span>
+        </div>
+        <div class="comment">Комментарий...</div>
+        <div class="payment-buttons">
+            <div class="payment-btn">Наличные</div>
+            <div class="payment-btn">Банк</div>
+            <div class="payment-btn">Часть</div>
+            <div class="payment-btn">Полностью</div>
+        </div>
+
+        <div class="info-text">👉 Свайп вправо → Удалить &nbsp;&nbsp;|&nbsp;&nbsp; 👈 Свайп влево → Редактировать</div>
+
+        <!-- SWIPE İTEMS -->
+        <div id="swipeList" class="swipe-list"></div>
+
+        <div class="close-btn">Закрыть</div>
+    </div>
+
+    <!-- Şəkil 3: Calendar rus gün adları -->
+    <div class="card calendar">
+        <h2>📅 Şəkil 3 - Календарь платежей</h2>
+        <div class="weekdays">
+            <span>Пн</span> <span>Вт</span> <span>Ср</span> <span>Чт</span> <span>Пт</span> <span>Сб</span> <span>Вс</span>
+        </div>
+        <div class="days" id="calendarDays"></div>
+    </div>
+
+    <script>
+        // 2-ci şəkil üçün swipe ilə sil/redaktə
+        const payments = [
+            { id: 1, text: "+1.00 ₮ → -499.00 ₮", date: "02.05.2026, 16:49:29", desc: "Полностью" },
+            { id: 2, text: "-500.00 ₮ → -500.00 ₮", date: "02.05.2026, 16:45:51", desc: "Начальный долг" }
+        ];
+
+        let touchStartX = 0;
+        let currentTranslate = 0;
+        let isDragging = false;
+        let currentItem = null;
+        let currentItemId = null;
+        let startTranslate = 0;
+
+        function renderSwipeItems() {
+            const container = document.getElementById('swipeList');
+            if (!container) return;
+            container.innerHTML = '';
+            payments.forEach(pay => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'swipe-container';
+                wrapper.setAttribute('data-id', pay.id);
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'swipe-item';
+                itemDiv.style.transform = 'translateX(0px)';
+
+                // Actions (sağda görünən düymələr)
+                const actions = document.createElement('div');
+                actions.className = 'swipe-actions';
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Удалить';
+                deleteBtn.className = 'action-delete';
+                const editBtn = document.createElement('button');
+                editBtn.textContent = 'Редактировать';
+                editBtn.className = 'action-edit';
+                actions.appendChild(deleteBtn);
+                actions.appendChild(editBtn);
+
+                const content = document.createElement('div');
+                content.className = 'swipe-content';
+                content.innerHTML = `
+                    ${pay.text}<br>
+                    <span class="date">${pay.date}</span><br>
+                    ${pay.desc}
+                `;
+
+                itemDiv.appendChild(content);
+                wrapper.appendChild(actions);
+                wrapper.appendChild(itemDiv);
+                container.appendChild(wrapper);
+
+                // event listeners
+                let startX = 0;
+                let currentX = 0;
+                let isSwiping = false;
+                let initialTransform = 0;
+
+                function setTranslate(x, element) {
+                    const maxRight = 0;
+                    const maxLeft = -160; // hərəkət limiti
+                    let newX = Math.min(maxRight, Math.max(maxLeft, x));
+                    element.style.transform = `translateX(${newX}px)`;
+                }
+
+                function onTouchStart(e) {
+                    startX = e.touches[0].clientX;
+                    initialTransform = parseFloat(itemDiv.style.transform.replace('translateX(', '').replace('px)', '')) || 0;
+                    isSwiping = true;
+                    itemDiv.style.transition = 'none';
+                }
+
+                function onTouchMove(e) {
+                    if (!isSwiping) return;
+                    currentX = e.touches[0].clientX;
+                    let diff = currentX - startX;
+                    let newTranslate = initialTransform + diff;
+                    setTranslate(newTranslate, itemDiv);
+                }
+
+                function onTouchEnd() {
+                    if (!isSwiping) return;
+                    isSwiping = false;
+                    itemDiv.style.transition = 'transform 0.2s';
+                    let currentVal = parseFloat(itemDiv.style.transform.replace('translateX(', '').replace('px)', '')) || 0;
+                    // sağa sürüşdü (müsbət) - sağa -> sil (Удалить)
+                    if (currentVal > 40) {
+                        if (confirm(`Удалить платёж? (был добавлен по ошибке)\n${pay.text}`)) {
+                            const index = payments.findIndex(p => p.id === pay.id);
+                            if (index !== -1) payments.splice(index, 1);
+                            renderSwipeItems();
+                        } else {
+                            setTranslate(0, itemDiv);
+                        }
+                    }
+                    // sola sürüşdü (mənfi) - sola -> redaktə (Редактировать)
+                    else if (currentVal < -40) {
+                        if (confirm(`Редактировать платёж?\n${pay.text}`)) {
+                            const newText = prompt("Новое описание платежа:", pay.text);
+                            if (newText && newText.trim() !== "") {
+                                pay.text = newText.trim();
+                            }
+                            const newAmount = prompt("Новая сумма (пример: +10.00 ₮ → -200.00 ₮)", pay.text);
+                            if (newAmount && newAmount.trim() !== "") {
+                                pay.text = newAmount.trim();
+                            }
+                            const newDate = prompt("Новая дата (ГГГГ-ММ-ДД ЧЧ:ММ:СС)", pay.date);
+                            if (newDate && newDate.trim() !== "") {
+                                pay.date = newDate.trim();
+                            }
+                            renderSwipeItems();
+                        } else {
+                            setTranslate(0, itemDiv);
+                        }
+                    } else {
+                        setTranslate(0, itemDiv);
+                    }
+                }
+
+                itemDiv.addEventListener('touchstart', onTouchStart);
+                itemDiv.addEventListener('touchmove', onTouchMove);
+                itemDiv.addEventListener('touchend', onTouchEnd);
+                
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (confirm(`Удалить платёж? (${pay.text})`)) {
+                        const index = payments.findIndex(p => p.id === pay.id);
+                        if (index !== -1) payments.splice(index, 1);
+                        renderSwipeItems();
+                    }
+                });
+                editBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (confirm(`Редактировать платёж? (${pay.text})`)) {
+                        const newText = prompt("Новое описание:", pay.text);
+                        if (newText && newText.trim() !== "") pay.text = newText.trim();
+                        const newDate = prompt("Новая дата:", pay.date);
+                        if (newDate && newDate.trim() !== "") pay.date = newDate.trim();
+                        renderSwipeItems();
+                    }
+                });
+            });
+        }
+
+        // 3-cü şəkil: calendar may 2026
+        function renderCalendar() {
+            const container = document.getElementById('calendarDays');
+            if (!container) return;
+            const year = 2026;
+            const month = 4; // ay 0-index (May = 4)
+            const firstDayOfMonth = new Date(year, month, 1);
+            let startWeekday = firstDayOfMonth.getDay(); // 0 bazar, 1 bazar ertə...
+            // Rus təqvim həftəsi bazar ertə ilə başlasın deyə
+            let offset = (startWeekday === 0 ? 6 : startWeekday - 1);
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            let daysArray = [];
+            for (let i = 0; i < offset; i++) daysArray.push(null);
+            for (let d = 1; d <= daysInMonth; d++) daysArray.push(d);
+            container.innerHTML = '';
+            daysArray.forEach(day => {
+                const cell = document.createElement('div');
+                cell.className = 'day-cell';
+                cell.textContent = day !== null ? day : '';
+                container.appendChild(cell);
+            });
+        }
+
+        renderSwipeItems();
+        renderCalendar();
+    </script>
+</body>
+</html>
